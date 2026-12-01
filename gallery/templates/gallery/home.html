@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dribbble — Design Inspiration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'gallery/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="{% url 'home' %}">dribbble<span>•</span></a>
+
+    <nav aria-label="Main navigation">
+        <a href="#shots">Inspiration</a>
+        <a href="#join">Find Work</a>
+        <a href="#join">Learn Design</a>
+        <a href="#join">Go Pro</a>
+    </nav>
+
+    <div class="account-links">
+        <a href="/admin/login/">Sign In</a>
+        <a class="button signup-button" href="#join">Sign Up</a>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">A little inspiration goes a long way</p>
+
+            <h1>
+                Ideas made<br>
+                <span class="script-word">beautiful</span>
+            </h1>
+
+            <p class="hero-description">
+                Explore thoughtful work from designers around the world.
+                Find an idea that makes you want to create.
+            </p>
+
+            <form class="search" action="#shots">
+                <label class="sr-only" for="design-search">Search designs</label>
+                <input
+                    id="design-search"
+                    type="search"
+                    name="q"
+                    placeholder="Try “illustration” or “branding”"
+                    value="{{ search_query }}"
+                >
+                <button type="submit">Search</button>
+            </form>
+
+            <p class="popular">
+                <strong>Popular:</strong> illustration · branding · web design
+            </p>
+        </div>
+
+        <div class="hero-art" aria-label="Featured design">
+            {% if shots %}
+                <img
+                    class="featured-image"
+                    src="{{ shots.0.image_url }}"
+                    alt="{{ shots.0.title }}"
+                >
+                <div class="featured-label">
+                    <span class="featured-dot"></span>
+                    <div>
+                        <strong>{{ shots.0.title }}</strong>
+                        <small>By {{ shots.0.designer }}</small>
+                    </div>
+                </div>
+            {% endif %}
+            <span class="art-sticker">made with<br>♡ creativity</span>
+            <span class="art-sparkle" aria-hidden="true">✳</span>
+        </div>
+    </section>
+
+    <section class="gallery" id="shots">
+        <div class="gallery-heading">
+            <div>
+                <p class="eyebrow">Fresh from the community</p>
+                <h2>Little things we love</h2>
+            </div>
+            <a class="view-link" href="#shots">Explore designs <span>↗</span></a>
+        </div>
+
+        <div class="shot-grid">
+            {% for shot in shots %}
+                <article class="shot-card">
+                    <a class="shot-image-link" href="#join">
+                        <img
+                            src="{{ shot.image_url }}"
+                            alt="{{ shot.title }} by {{ shot.designer }}"
+                            loading="lazy"
+                        >
+                    </a>
+                    <div class="shot-details">
+                        <div>
+                            <strong>{{ shot.designer }}</strong>
+                            <p>{{ shot.title }} · {{ shot.category }}</p>
+                        </div>
+                        <span class="likes">♥ {{ shot.likes }}</span>
+                    </div>
+                </article>
+            {% empty %}
+                <p class="empty-message">No designs found. Try another search.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="join-section" id="join">
+        <p class="eyebrow">Your next idea starts here</p>
+        <h2>Find your next spark of <span class="script-word">inspiration</span></h2>
+        <p>Join a community of creatives sharing ideas and discovering new possibilities.</p>
+        <a class="button join-button" href="/admin/">Join Dribbble</a>
+    </section>
+</main>
+
+<footer>
+    <a class="logo" href="{% url 'home' %}">dribbble<span>•</span></a>
+    <p>A place to share ideas and find inspiration.</p>
+    <small>{{ student_name }} · Register No: {{ register_number }}</small>
+</footer>
+
+</body>
+</html>
